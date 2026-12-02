@@ -19,6 +19,7 @@ You never call the tools yourself. You ask your agent in plain English (*"Transc
 - [Languages and voices](#languages-and-voices)
 - [Configuration](#configuration)
 - [Running over HTTP](#running-over-http)
+- [Upgrading from 0.2.1](#upgrading-from-021)
 - [Troubleshooting](#troubleshooting)
 - [Security and costs](#security-and-costs)
 
@@ -358,6 +359,18 @@ GNANI_API_KEY="your-api-key" gnani-mcp --transport http --host 127.0.0.1 --port 
 
 ---
 
+## Upgrading from 0.2.1
+
+Version 0.2.2 is a breaking change for anyone who used voice cloning.
+
+- **The voice cloning tools were removed:** `gnani_vc_generate_embedding` and `gnani_vc_synthesize` no longer exist. The server now has **8 tools** (it had 10). An agent or prompt that calls either tool gets a "tool not found" error. Voice cloning is still available through the Gnani API and the `gnani-vachana` Python SDK.
+- **Timbre v3.0 now has 34 voices** (13 before), and `speed` accepts `0.8` to `1.2` on `timbre-v3.0`.
+- **`speed` is now optional.** It used to default to `1.0` and was always sent. Leave it out and nothing is sent. Timbre v2.5 still accepts `0.85` to `1.15`.
+
+Upgrade with `uvx --refresh gnani-mcp` or `pip install -U gnani-mcp`, then restart your agent. See [CHANGELOG.md](CHANGELOG.md) for the full list.
+
+---
+
 ## Troubleshooting
 
 | Symptom | Likely cause and fix |
@@ -375,6 +388,7 @@ GNANI_API_KEY="your-api-key" gnani-mcp --transport http --host 127.0.0.1 --port 
 | `Unsupported audio format` | Short clips: WAV, MP3, OGG, FLAC, AAC, M4A. Batch also accepts MP4, Opus, WebM and AMR. With base64/URL input, give `filename` the right extension. |
 | `Unsupported language code` | Use a code from [Languages and voices](#languages-and-voices). Prisma v2.5 accepts one language. |
 | `Voice 'X' is not available for timbre-…` | Voices belong to one model. The message names the model and lists valid voices. |
+| `gnani_vc_generate_embedding` or `gnani_vc_synthesize` not found | Voice cloning tools were removed in 0.2.2. See [Upgrading from 0.2.1](#upgrading-from-021). |
 | Audio tags were removed from my text | Tags only work with `timbre-v3.0`. |
 | `speed ... is outside the range` | Timbre v3.0: 0.8–1.2. Timbre v2.5: 0.85–1.15. Or leave `speed` unset. |
 | Can't find the generated audio | Check `audio_file` in the response. Default folder is your Desktop (`GNANI_MCP_BASE_PATH`). |
