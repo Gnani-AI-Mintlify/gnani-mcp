@@ -363,7 +363,7 @@ GNANI_API_KEY="your-api-key" gnani-mcp --transport http --host 127.0.0.1 --port 
 
 Version 0.2.2 is a breaking change for anyone who used voice cloning.
 
-- **The voice cloning tools were removed:** `gnani_vc_generate_embedding` and `gnani_vc_synthesize` no longer exist. The server now has **8 tools** (it had 10). An agent or prompt that calls either tool gets a "tool not found" error. Voice cloning is still available through the Gnani API and the `gnani-vachana` Python SDK.
+- **The voice cloning tools were removed:** `gnani_vc_generate_embedding` and `gnani_vc_synthesize` no longer exist. The server now has **8 tools** (it had 10). An agent or prompt that calls either tool gets a "tool not found" error. To migrate, [create a speaker embedding using the REST API](https://docs.gnani.ai/api/VC/quickstart), then synthesize with it over REST or with the [Python SDK](https://docs.gnani.ai/python-sdk/text-to-speech#voice-cloning).
 - **Timbre v3.0 now has 34 voices** (13 before), and `speed` accepts `0.8` to `1.2` on `timbre-v3.0`.
 - **`speed` is now optional.** It used to default to `1.0` and was always sent. Leave it out and nothing is sent. Timbre v2.5 still accepts `0.85` to `1.15`.
 
